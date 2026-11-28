@@ -32,8 +32,8 @@ jobs:
 
       - name: Download and Setup Gradle
         run: |
-          if [ -d "gradle-9.6.1" ]; then
-             echo "✅ Gradle 9.6.1 found in cache. Skipping download."
+          if [ -d "gradle-9.9.3" ]; then
+             echo "✅ Gradle 9.9.3 found in cache. Skipping download."
           else
              echo "⬇️ Gradle not found. Downloading..."
              wget https://services.gradle.org/distributions/gradle-9.9.3-bin.zip -O gradle_dist.zip
@@ -46,7 +46,7 @@ jobs:
       # تمت إزالة "--gradle-version 9.9.3" لتجنب فحص الشبكة
       # وتمت إضافة "--no-daemon" لتوفير الذاكرة
       - name: Generate Gradle Wrapper
-        run: ./gradle-9.9.3/bin/gradle wrapper --distribution-type all --no-daemon
+        run: ./gradle-9.9.3/bin/gradle wrapper --distribution-type bin --no-daemon
 
       - name: Make gradlew executable
         run: chmod +x ./gradlew
